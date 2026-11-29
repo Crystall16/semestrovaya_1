@@ -1,0 +1,5 @@
+{
+  "Host": "localhost",
+  "Port": 8888,
+  "ConnectionString": "Host=localhost;Port=5432;Database=reversisait;Username=postgres;Password=165234"
+}

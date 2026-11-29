@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css">
+<script src="https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js"></script>
+
+<h1>$if(Section.Id == 0)Новый раздел$else Редактирование раздела$endif</h1>
+$if(Error)<div class="error">${Error}</div>$endif
+
+<form method="post" action="/admin/sections/save" class="form wide" id="section-form" data-validate>
+    <input type="hidden" name="id" value="${Section.Id}">
+    <label>Заголовок
+        <input name="title" value="${Section.Title}" required minlength="3" maxlength="200">
+    </label>
+    <label>Порядок в списке
+        <input name="sortOrder" type="number" min="0" max="1000" value="${Section.SortOrder}" required>
+    </label>
+    <label>Текст</label>
+    <div id="editor">$raw{Section.Content}</div>
+    <input type="hidden" name="content" id="content">
+    <button class="button">Сохранить</button>
+    <a href="/admin">Отмена</a>
+</form>
+
+<script>
+    var quill = new Quill('#editor', { theme: 'snow' });
+    document.getElementById('section-form').addEventListener('submit', function () {
+        document.getElementById('content').value = quill.root.innerHTML;
+    });
+</script>

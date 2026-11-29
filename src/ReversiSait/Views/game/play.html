@@ -1,0 +1,26 @@
+<style>
+    .board { background: #2f6a3e; border: 6px solid #5b3a1e; gap: 2px; padding: 2px; }
+    .cell { background: #357a47; border: 0; border-radius: 0; }
+    .cell:hover { background: #3c8650; }
+    .cell.p1::after, .cell.p2::after, .cell.p3::after, .cell.p4::after { content: ""; width: 78%; height: 78%; border-radius: 50%; }
+    .cell.p1::after { background: #1c1c1c; border: 1px solid #000; }
+    .cell.p2::after { background: #f3f1ea; border: 1px solid #9a9488; }
+    .cell.p3::after { background: #b8322a; border: 1px solid #7a1f19; }
+    .cell.p4::after { background: #2f5d9e; border: 1px solid #1d3d6b; }
+    .cell.legal::after { content: ""; width: 22%; height: 22%; border-radius: 50%; background: rgba(0, 0, 0, .25); }
+</style>
+
+<h1>${Title}: партия №${Match.Id}</h1>
+<p><small>Код партии: ${Match.Code} — по этой ссылке партию можно открыть позже.</small></p>
+<p>$foreach(p in Players)<b>${p.Name}</b> — ${p.Color}; $endfor
+   первым ходит игрок 1. Точками отмечены клетки, куда можно сходить.</p>
+
+<p id="status" class="status"></p>
+<p id="score"></p>
+<p id="note" class="note"></p>
+<p id="game-error" class="error hidden"></p>
+
+<div id="board" class="board" data-code="${Match.Code}" data-state="${State}"></div>
+
+<p><a href="/game">Начать новую партию</a> · <a href="/docs">Правила</a></p>
+<script src="/js/game.js"></script>

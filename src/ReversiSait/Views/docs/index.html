@@ -1,0 +1,10 @@
+<h1>Документация</h1>
+$if(Sections)
+<ol class="doc-list">
+$foreach(s in Sections)
+    <li><a href="/docs/${s.Id}">${s.Title}</a> <small>(${s.UpdatedAt})</small></li>
+$endfor
+</ol>
+$else
+<p>Разделов пока нет.</p>
+$endif

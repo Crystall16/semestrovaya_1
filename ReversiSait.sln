@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{565AA63C-883D-4E19-ADA9-2EA5488776EE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReversiSait", "src\ReversiSait\ReversiSait.csproj", "{D1F60E26-3CF8-4D6E-A939-5BA77EEAA477}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{382A23A5-4668-45A5-B598-B41D26D49836}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReversiSait.Tests", "tests\ReversiSait.Tests\ReversiSait.Tests.csproj", "{2B84C467-F66E-480F-BE26-E6D44AFBD5F8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D1F60E26-3CF8-4D6E-A939-5BA77EEAA477}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D1F60E26-3CF8-4D6E-A939-5BA77EEAA477}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D1F60E26-3CF8-4D6E-A939-5BA77EEAA477}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D1F60E26-3CF8-4D6E-A939-5BA77EEAA477}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B84C467-F66E-480F-BE26-E6D44AFBD5F8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B84C467-F66E-480F-BE26-E6D44AFBD5F8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B84C467-F66E-480F-BE26-E6D44AFBD5F8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B84C467-F66E-480F-BE26-E6D44AFBD5F8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{D1F60E26-3CF8-4D6E-A939-5BA77EEAA477} = {565AA63C-883D-4E19-ADA9-2EA5488776EE}
+		{2B84C467-F66E-480F-BE26-E6D44AFBD5F8} = {382A23A5-4668-45A5-B598-B41D26D49836}
+	EndGlobalSection
+EndGlobal

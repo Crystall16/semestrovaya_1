@@ -1,0 +1,41 @@
+<h1>Админ-панель</h1>
+
+<h2>Разделы документации</h2>
+<p><a class="button" href="/admin/sections/new">+ Новый раздел</a></p>
+<table class="table">
+    <tr><th>Порядок</th><th>Заголовок</th><th>Обновлён</th><th></th></tr>
+$foreach(s in Sections)
+    <tr>
+        <td>${s.SortOrder}</td>
+        <td><a href="/docs/${s.Id}">${s.Title}</a></td>
+        <td>${s.UpdatedAt}</td>
+        <td class="actions">
+            <a href="/admin/sections/${s.Id}">Изменить</a>
+            <form method="post" action="/admin/sections/${s.Id}/delete" class="inline"
+                  onsubmit="return confirm('Удалить раздел вместе с отзывами?')">
+                <button class="link danger">Удалить</button>
+            </form>
+        </td>
+    </tr>
+$endfor
+</table>
+
+<h2>Отзывы</h2>
+<table class="table">
+    <tr><th>Раздел</th><th>Автор</th><th>Оценка</th><th>Текст</th><th></th></tr>
+$foreach(c in Comments)
+    <tr>
+        <td><a href="/docs/${c.SectionId}">#${c.SectionId}</a></td>
+        <td>${c.AuthorName}</td>
+        <td>${c.Rating}</td>
+        <td>${c.Text}</td>
+        <td class="actions">
+            <a href="/admin/comments/${c.Id}">Изменить</a>
+            <form method="post" action="/admin/comments/${c.Id}/delete" class="inline"
+                  onsubmit="return confirm('Удалить отзыв?')">
+                <button class="link danger">Удалить</button>
+            </form>
+        </td>
+    </tr>
+$endfor
+</table>

@@ -1,0 +1,23 @@
+<div class="intro">
+    <div>
+        <h1>${GameTitle}</h1>
+        <p>Реверси — логическая игра для двоих на доске 8×8. Игроки по очереди ставят фишки
+           и переворачивают фишки соперника, зажатые между своими. Побеждает тот,
+           чьих фишек к концу партии на доске больше.</p>
+        <p>Здесь можно прочитать правила и советы, а потом сыграть партию вдвоём за одним компьютером.</p>
+        <p><a class="button" href="/game">Сыграть партию</a> &nbsp; <a href="/docs">Читать правила</a></p>
+    </div>
+    <table class="mini-board" aria-hidden="true">
+        <tr><td></td><td></td><td></td><td></td></tr>
+        <tr><td></td><td class="w"></td><td class="b"></td><td></td></tr>
+        <tr><td></td><td class="b"></td><td class="w"></td><td></td></tr>
+        <tr><td></td><td></td><td></td><td></td></tr>
+    </table>
+</div>
+
+<h2>Содержание документации</h2>
+<ol class="doc-list">
+$foreach(s in Sections)
+    <li><a href="/docs/${s.Id}">${s.Title}</a></li>
+$endfor
+</ol>

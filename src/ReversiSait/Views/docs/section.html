@@ -1,0 +1,42 @@
+<div class="docs-layout">
+    <aside class="sidebar">
+        <h3>Разделы</h3>
+        <ul>
+        $foreach(s in Sections)
+            <li><a href="/docs/${s.Id}">${s.Title}</a></li>
+        $endfor
+        </ul>
+    </aside>
+
+    <article class="article">
+        <h1>${Section.Title}</h1>
+        <div class="content">$raw{Section.Content}</div>
+        <small>Обновлено: ${Section.UpdatedAt}</small>
+
+        <h2>Отзывы</h2>
+        $foreach(c in Comments)
+            <div class="comment">
+                <b>${c.AuthorName}</b> — оценка ${c.Rating}/5 <small>${c.CreatedAt}</small>
+                <p>${c.Text}</p>
+            </div>
+        $endfor
+        $if(!Comments)<p>Отзывов пока нет — будьте первым!</p>$endif
+
+        <h3>Оставить отзыв</h3>
+        $if(Error)<div class="error">${Error}</div>$endif
+        <form method="post" action="/docs/${Section.Id}/comment" class="form" data-validate>
+            <label>Имя
+                <input name="authorName" value="${AuthorName}" required
+                       data-pattern="^[A-Za-zА-Яа-яЁё0-9 _-]{2,20}$"
+                       data-error="Имя: 2–20 символов (буквы, цифры, пробел, _ или -).">
+            </label>
+            <label>Оценка (1–5)
+                <input name="rating" type="number" min="1" max="5" value="${Rating}" required>
+            </label>
+            <label>Текст отзыва
+                <textarea name="text" rows="4" maxlength="500" data-counter required>${Text}</textarea>
+            </label>
+            <button class="button">Отправить</button>
+        </form>
+    </article>
+</div>

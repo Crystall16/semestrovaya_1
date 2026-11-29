@@ -1,0 +1,14 @@
+<h1>Вход</h1>
+$if(Error)<div class="error">${Error}</div>$endif
+<form method="post" action="/auth/login" class="form" data-validate>
+    <label>Логин
+        <input name="login" value="${Login}" required
+               data-pattern="^[a-zA-Z0-9_]{3,20}$"
+               data-error="Логин: 3–20 символов, латиница, цифры или _.">
+    </label>
+    <label>Пароль
+        <input name="password" type="password" required>
+    </label>
+    <button class="button">Войти</button>
+</form>
+<p>Нет аккаунта? <a href="/auth/register">Зарегистрироваться</a></p>

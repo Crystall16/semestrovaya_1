@@ -1,0 +1,13 @@
+<h1>Редактирование отзыва</h1>
+$if(Error)<div class="error">${Error}</div>$endif
+<form method="post" action="/admin/comments/${Comment.Id}" class="form" data-validate>
+    <p>Автор: <b>${Comment.AuthorName}</b></p>
+    <label>Оценка (1–5)
+        <input name="rating" type="number" min="1" max="5" value="${Comment.Rating}" required>
+    </label>
+    <label>Текст
+        <textarea name="text" rows="4" maxlength="500" data-counter required>${Comment.Text}</textarea>
+    </label>
+    <button class="button">Сохранить</button>
+    <a href="/admin">Отмена</a>
+</form>

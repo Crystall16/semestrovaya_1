@@ -1,0 +1,28 @@
+<h1>Новая партия: ${Title}</h1>
+<p>Игроков: ${PlayersText}. Все сидят за одним компьютером и ходят по очереди, первым ходит игрок 1.</p>
+
+$if(Error)<div class="error">${Error}</div>$endif
+<form method="post" action="/game/start" class="form" data-validate>
+$foreach(f in Fields)
+    <label>${f.Label}
+        <input name="${f.Name}" value="${f.Value}" $if(f.Required)required$endif
+               data-pattern="^[A-Za-zА-Яа-яЁё0-9 _-]{2,20}$"
+               data-error="${f.Label}: 2–20 символов (буквы, цифры, пробел, _ или -).">
+    </label>
+$endfor
+    <button class="button">Начать</button>
+</form>
+
+<h2>Последние партии</h2>
+<table class="table">
+    <tr><th>#</th><th>Игроки</th><th>Статус</th><th>Победитель</th><th>Дата</th></tr>
+$foreach(m in Matches)
+    <tr>
+        <td><a href="/game/${m.Code}">${m.Id}</a></td>
+        <td>${m.Player1Name} — ${m.Player2Name}$if(m.Player3Name) — ${m.Player3Name}$endif$if(m.Player4Name) — ${m.Player4Name}$endif</td>
+        <td>$if(m.Status == finished)завершена$else идёт$endif</td>
+        <td>${m.Winner}</td>
+        <td>${m.CreatedAt}</td>
+    </tr>
+$endfor
+</table>

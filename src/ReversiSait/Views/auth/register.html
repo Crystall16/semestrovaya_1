@@ -1,0 +1,19 @@
+<h1>Регистрация</h1>
+$if(Error)<div class="error">${Error}</div>$endif
+<form method="post" action="/auth/register" class="form" data-validate>
+    <label>Логин
+        <input name="login" value="${Login}" required
+               data-pattern="^[a-zA-Z0-9_]{3,20}$"
+               data-error="Логин: 3–20 символов, латиница, цифры или _.">
+    </label>
+    <label>Пароль
+        <input name="password" type="password" required
+               data-pattern="^(?=.*[A-Za-z])(?=.*\d).{6,50}$"
+               data-error="Пароль: 6–50 символов, хотя бы одна буква и одна цифра.">
+    </label>
+    <label>Повторите пароль
+        <input name="password2" type="password" required data-same="password"
+               data-error="Пароли не совпадают.">
+    </label>
+    <button class="button">Зарегистрироваться</button>
+</form>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${Title} | Реверси</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <a class="logo" href="/">Реверси</a>
+        <span class="tagline">правила, история и игра вдвоём</span>
+        <nav class="nav">
+            <a href="/">Главная</a>
+            <a href="/docs">Документация</a>
+            <a href="/game">Играть</a>
+            $if(IsAdmin)<a href="/admin">Админка</a>$endif
+            $if(User)
+                <span class="user">${User.Login}</span>
+                <form method="post" action="/auth/logout" class="inline"><button class="link">выйти</button></form>
+            $else
+                <a href="/auth/login">Вход</a>
+                <a href="/auth/register">Регистрация</a>
+            $endif
+        </nav>
+    </div>
+</header>
+<main class="container">
+$raw{Body}
+</main>
+<footer class="footer">
+    <div class="container">Сайт создан в рамках семестровой работы по ОРИС, Косачем М.А., студентом группы 541, в 2026 году.</div>
+</footer>
+<script src="/js/site.js"></script>
+</body>
+</html>
